@@ -1,0 +1,50 @@
+# RoMo Hands — Official Benchmark Evaluation Configuration (NeurIPS 2026)
+#
+# Edit the `paths` section for your local environment (or override any field via CLI).
+# All protocol settings match Table 3 & Appendix D of the RoMo Hands paper.
+
+paths:
+  # Pretrained hand TMR evaluator weights (from RoMoDataset/RoMo-Hands-Evaluator on HF,
+  # or an internal Lightning .ckpt before running export_tmr_weights.py)
+  tmr_ckpt: weights/romo_hands_tmr_eval.pt
+
+  # Dataset normalization stats from RoMoDataset/RoMo-Hands on HF
+  mean_path: data/RoMo-Hands/Mean.npy
+  std_path: data/RoMo-Hands/Std.npy
+
+  # LitData test split directory from RoMoDataset/RoMo-Hands (contains index.json + chunk-*.bin)
+  gt_litdata_dir: data/RoMo-Hands/test/test
+
+  # Split ID filter:
+  #   - splits/benchmark_test.txt      (17,348 clips, 40-196 frames — Table 3 headline benchmark)
+  #   - splits/video_disjoint_test.txt (7,679 clips — leakage-free video-disjoint audit)
+  split_ids: data/RoMo-Hands/splits/benchmark_test.txt
+
+  # Your model's generated raw (unnormalized) 393-D motions (.npz with `motions` + `texts`).
+  # Leave null when running with `--gt-only` to verify Ground Truth reproduction.
+  gen_npz: null
+
+  # Where to save the structured JSON report
+  out_json: outputs/romo_hands_eval_results.json
+
+protocol:
+  # "random" = uniform across L0..L4 (Table 3 headline); or "0", "1", "2", "3", "4"
+  caption_level: "random"
+  min_length: 40
+  max_length: 196
+  crop_to_multiple_of: 4
+  normalization_scheme: type_aware
+  normalization_clip_sigma: 5.0
+  num_replications: 20
+  pool_size: 32
+  diversity_times: 300
+  fps: 30.0
+  seed: 42
+
+runtime:
+  # "auto" selects cuda if available else cpu
+  device: auto
+  batch_size: 64
+  max_samples: null
+  skip_semantic: false
+  skip_physical: false
