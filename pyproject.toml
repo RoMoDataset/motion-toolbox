@@ -62,7 +62,7 @@ viz = [
     "torch>=2.0.0",
 ]
 mhr = [
-    "mhr @ git+https://github.com/facebookresearch/MHR.git",
+    "mhr @ git+https://github.com/facebookresearch/MHR.git ; python_version >= '3.12'",
     "torch==2.8.0",
     "torchvision>=0.15.0",
     "pygltflib>=1.16.5",
