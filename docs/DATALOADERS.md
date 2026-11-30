@@ -41,17 +41,17 @@ from torch.utils.data import DataLoader
 dataset = MotionFolderDataset(
     "sample_data/format_272",
     pattern="*.npy",
-    format="272d",            # optional, overrides auto-detection
+    format="272d",  # optional, overrides auto-detection
 )
 loader = DataLoader(dataset, batch_size=4, shuffle=True, collate_fn=motion_collate)
 
 for batch in loader:
-    rotations   = batch["joint_rotations"]   # (B, T_max, J, 3)
+    rotations = batch["joint_rotations"]  # (B, T_max, J, 3)
     translation = batch["root_translation"]  # (B, T_max, 3)
-    mask        = batch["mask"]              # (B, T_max) bool
-    lengths     = batch["lengths"]           # (B,) int64
-    names       = batch["names"]             # list[str]
-    raw_motions = batch["motions"]           # list[Motion]  (handy for visualizer)
+    mask = batch["mask"]  # (B, T_max) bool
+    lengths = batch["lengths"]  # (B,) int64
+    names = batch["names"]  # list[str]
+    raw_motions = batch["motions"]  # list[Motion]  (handy for visualizer)
 ```
 
 The collate function pads to the longest sequence in the batch and
@@ -64,8 +64,8 @@ loss masking.
 from motion_toolbox.data import Format272Dataset
 
 dataset = Format272Dataset("sample_data/format_272")
-print(dataset)                                 # n=3, no stats / with mean/std
-print(dataset[0]["motion"].num_joints)          # 22 (HumanML3D layout)
+print(dataset)  # n=3, no stats / with mean/std
+print(dataset[0]["motion"].num_joints)  # 22 (HumanML3D layout)
 
 if dataset.mean is not None:
     feats = (np.load(dataset.files[0]) - dataset.mean) / dataset.std
@@ -82,12 +82,12 @@ from motion_toolbox.data import HumanML3DDataset
 
 dataset = HumanML3DDataset(
     "path/to/humanml3d/train",
-    split_ids=["000000", "000001"],   # optional split filter
+    split_ids=["000000", "000001"],  # optional split filter
 )
 sample = dataset[0]
 print(sample["features"].shape)  # (T, 263) — RIC features
-print(sample["text"])            # list[str], one entry per caption
-print(sample["joints"])          # (T, 22, 3) np.ndarray or None
+print(sample["text"])  # list[str], one entry per caption
+print(sample["joints"])  # (T, 22, 3) np.ndarray or None
 ```
 
 Note: a true ``Motion`` reconstruction from 263-D RIC features needs
@@ -126,6 +126,7 @@ def crop_to_120_frames(motion):
         return motion
     start = (motion.num_frames - 120) // 2
     return motion.slice_frames(start, start + 120)
+
 
 dataset = MotionFolderDataset("path/to/folder", transform=crop_to_120_frames)
 ```

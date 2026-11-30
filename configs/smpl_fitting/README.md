@@ -56,9 +56,9 @@ converter = HumanML3DToSMPLConverterFast()
 
 # Or specify parameters manually
 converter = HumanML3DToSMPLConverterFast(
-    num_smplify_iters=100,     # Use 100 for balanced
-    use_lbfgs=True,             # LBFGS for quality
-    single_stage=False,         # Two-stage for quality
+    num_smplify_iters=100,  # Use 100 for balanced
+    use_lbfgs=True,  # LBFGS for quality
+    single_stage=False,  # Two-stage for quality
 )
 # Device auto-detects GPU (cuda:0) or falls back to CPU
 ```
@@ -70,17 +70,17 @@ import yaml
 from motion_toolbox.converters.humanml3d_to_smpl import HumanML3DToSMPLConverterFast
 
 # Load config
-with open('configs/smpl_fitting/default.yaml') as f:
+with open("configs/smpl_fitting/default.yaml") as f:
     config = yaml.safe_load(f)
 
 # Create converter from config
 converter = HumanML3DToSMPLConverterFast(
-    num_smplify_iters=config['optimizer']['num_iterations'],
-    use_lbfgs=config['optimizer']['type'] == 'lbfgs',
-    single_stage=config['strategy']['single_stage'],
-    batch_size=config['strategy']['batch_size'],
-    joint_loss_weight=config['loss_weights']['joint_loss'],
-    device=config['device']
+    num_smplify_iters=config["optimizer"]["num_iterations"],
+    use_lbfgs=config["optimizer"]["type"] == "lbfgs",
+    single_stage=config["strategy"]["single_stage"],
+    batch_size=config["strategy"]["batch_size"],
+    joint_loss_weight=config["loss_weights"]["joint_loss"],
+    device=config["device"],
 )
 ```
 

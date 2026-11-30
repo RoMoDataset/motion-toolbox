@@ -19,13 +19,13 @@ from motion_toolbox.converters.joints2smpl.smplify_batched import BatchedJoints2
 import numpy as np
 
 # Load HumanML3D joints (N, 22, 3)
-joints = np.load('sample_data/humanml3d/000030_joints.npy')
+joints = np.load("sample_data/humanml3d/000030_joints.npy")
 
 # Convert to SMPL parameters
 converter = BatchedJoints2SMPL(
     num_frames=len(joints),
     device_id=-1,  # Use -1 for CPU, 0 for GPU
-    cuda=False,    # Set True for GPU
+    cuda=False,  # Set True for GPU
 )
 
 result = converter.joint2smpl(joints)
@@ -113,22 +113,19 @@ The generated HTML viewer includes:
 import glob
 from motion_toolbox.converters.joints2smpl.smplify_batched import BatchedJoints2SMPL
 
-for joints_file in glob.glob('data/*.npy'):
+for joints_file in glob.glob("data/*.npy"):
     joints = np.load(joints_file)
-    
+
     converter = BatchedJoints2SMPL(
         num_frames=len(joints),
         device_id=0,  # Use GPU
         cuda=True,
     )
-    
+
     result = converter.joint2smpl(joints)
-    
+
     # Save results
-    np.savez(
-        joints_file.replace('.npy', '_smpl.npz'),
-        **result
-    )
+    np.savez(joints_file.replace(".npy", "_smpl.npz"), **result)
 ```
 
 ### Custom SMPL Model Path

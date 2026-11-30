@@ -37,7 +37,7 @@ converter = STMC205Converter(
     smpl_model_path="/path/to/smpl/models",
     device="cpu",
     foot_contact_vel_threshold=0.002,  # m/frame
-    foot_contact_height_threshold=0.02  # m
+    foot_contact_height_threshold=0.02,  # m
 )
 
 # Convert Motion to STMC features
@@ -67,6 +67,7 @@ reconstructed_motion = converter.inverse(features)
 
 # Verify reconstruction quality
 import numpy as np
+
 root_rmse = np.sqrt(np.mean((original_motion.root_translation - reconstructed_motion.root_translation) ** 2))
 print(f"Root translation RMSE: {root_rmse:.4f} m")
 ```
@@ -114,7 +115,7 @@ The 6D representation is the first two columns of a rotation matrix, providing c
 ```python
 # Rotation matrix:
 # [x0, y0, z0]
-# [x1, y1, z1]  
+# [x1, y1, z1]
 # [x2, y2, z2]
 
 # 6D representation: [x0, x1, x2, y0, y1, y2]
@@ -201,6 +202,7 @@ motion = converter.inverse(stmc_features)
 
 # Export to GLB for web viewers
 from motion_toolbox.visualization import GLBExporter
+
 exporter = GLBExporter(model_path=smpl_path)
 exporter.export(motion, "output.glb")
 

@@ -85,6 +85,7 @@ uv pip install --force-reinstall \
 
 ```python
 import torch
+
 print(f"CUDA available: {torch.cuda.is_available()}")
 print(f"Device: {torch.cuda.get_device_name(0)}")
 ```
@@ -166,10 +167,10 @@ from motion_toolbox.converters.joints2smpl.smplify_batched import BatchedJoints2
 
 converter = BatchedJoints2SMPL(
     num_frames=num_frames,
-    device_id=0,              # GPU device (0, 1, ...) or -1 for CPU
-    cuda=True,                # Enable CUDA
-    num_smplify_iters=20,     # Optimization iterations
-    use_lbfgs=True,           # Use L-BFGS optimizer (faster)
+    device_id=0,  # GPU device (0, 1, ...) or -1 for CPU
+    cuda=True,  # Enable CUDA
+    num_smplify_iters=20,  # Optimization iterations
+    use_lbfgs=True,  # Use L-BFGS optimizer (faster)
 )
 
 result = converter.joint2smpl(joints)
@@ -188,11 +189,11 @@ Creates checkerboard floor with vertex colors:
 from motion_toolbox.visualization.gltf_utils_vertex_anim import build_gltf_vertex_animation
 
 gltf = build_gltf_vertex_animation(
-    all_vertices=vertices,      # (num_frames, 6890, 3)
-    init_vertices=vertices[:1], # (1, 6890, 3)
-    faces=faces,                # (13776, 3)
-    fps=20,                     # Animation framerate
-    include_floor=True,         # Embed floor in GLB
+    all_vertices=vertices,  # (num_frames, 6890, 3)
+    init_vertices=vertices[:1],  # (1, 6890, 3)
+    faces=faces,  # (13776, 3)
+    fps=20,  # Animation framerate
+    include_floor=True,  # Embed floor in GLB
 )
 
 gltf.save("output.glb")
@@ -411,9 +412,9 @@ converter = BatchedJoints2SMPL(
     num_frames=num_frames,
     device_id=0,
     cuda=True,
-    num_smplify_iters=50,      # More iterations = higher quality
-    batch_size=32,             # Frames processed in parallel
-    use_lbfgs=True,            # L-BFGS (fast) vs Adam (slower)
+    num_smplify_iters=50,  # More iterations = higher quality
+    batch_size=32,  # Frames processed in parallel
+    use_lbfgs=True,  # L-BFGS (fast) vs Adam (slower)
 )
 ```
 

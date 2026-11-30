@@ -19,36 +19,37 @@ def run_tests_and_generate_report():
     print("  UNIFIED VISUALIZER - TEST REPORT GENERATOR")
     print("=" * 80)
     print()
-    
+
     output_dir = Path("outputs/test_report")
     output_dir.mkdir(parents=True, exist_ok=True)
-    
+
     print("Running unit tests...")
     print()
-    
+
     # Run pytest
     result = subprocess.run(
         ["python3", "-m", "pytest", "tests/test_unified_visualizer.py", "-v", "--tb=short"],
         capture_output=True,
-        text=True
+        text=True,
     )
-    
+
     # Parse output
     test_output = result.stdout + result.stderr
     tests_passed = result.returncode == 0
-    
+
     # Count tests
     import re
-    passed_match = re.search(r'(\d+) passed', test_output)
-    failed_match = re.search(r'(\d+) failed', test_output)
-    
+
+    passed_match = re.search(r"(\d+) passed", test_output)
+    failed_match = re.search(r"(\d+) failed", test_output)
+
     num_passed = int(passed_match.group(1)) if passed_match else 0
     num_failed = int(failed_match.group(1)) if failed_match else 0
     total_tests = num_passed + num_failed
-    
+
     print(f"Tests completed: {num_passed} passed, {num_failed} failed")
     print()
-    
+
     # Generate HTML report
     report_html = f"""<!DOCTYPE html>
 <html lang="en">
@@ -103,7 +104,7 @@ def run_tests_and_generate_report():
         .stat-value {{
             font-size: 2.5em;
             font-weight: bold;
-            color: {'#28a745' if tests_passed else '#dc3545'};
+            color: {"#28a745" if tests_passed else "#dc3545"};
         }}
         .stat-label {{
             font-size: 0.9em;
@@ -179,8 +180,8 @@ def run_tests_and_generate_report():
         <div class="header">
             <h1>🎨 Unified Visualizer Test Report</h1>
             <p>Comprehensive test suite validation</p>
-            <div class="status-badge status-{'success' if tests_passed else 'failure'}">
-                {'✓ ALL TESTS PASSED' if tests_passed else '✗ SOME TESTS FAILED'}
+            <div class="status-badge status-{"success" if tests_passed else "failure"}">
+                {"✓ ALL TESTS PASSED" if tests_passed else "✗ SOME TESTS FAILED"}
             </div>
         </div>
         
@@ -198,7 +199,7 @@ def run_tests_and_generate_report():
                 <div class="stat-label">Tests Failed</div>
             </div>
             <div class="stat">
-                <div class="stat-value">{int((num_passed/total_tests*100) if total_tests > 0 else 0)}%</div>
+                <div class="stat-value">{int((num_passed / total_tests * 100) if total_tests > 0 else 0)}%</div>
                 <div class="stat-label">Success Rate</div>
             </div>
         </div>
@@ -226,7 +227,7 @@ def run_tests_and_generate_report():
         
         <div class="footer">
             <p><strong>Unified Visualizer System</strong></p>
-            <p style="margin-top: 10px;">Generated: {datetime.now().strftime('%Y-%m-%d %H:%M:%S')}</p>
+            <p style="margin-top: 10px;">Generated: {datetime.now().strftime("%Y-%m-%d %H:%M:%S")}</p>
             <p style="margin-top: 10px; font-size: 0.9em;">
                 Full test suite with {total_tests} test cases
             </p>
@@ -235,10 +236,10 @@ def run_tests_and_generate_report():
 </body>
 </html>
 """
-    
+
     report_path = output_dir / "test_report.html"
     report_path.write_text(report_html)
-    
+
     print("=" * 80)
     print("  REPORT GENERATED")
     print("=" * 80)
@@ -252,8 +253,9 @@ def run_tests_and_generate_report():
     print(f"  open {report_path}  # macOS")
     print(f"  xdg-open {report_path}  # Linux")
     print()
-    
+
     return report_path
 
-if __name__ == '__main__':
+
+if __name__ == "__main__":
     run_tests_and_generate_report()

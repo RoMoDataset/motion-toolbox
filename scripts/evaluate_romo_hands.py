@@ -51,9 +51,7 @@ GT_REFERENCE_BANDS: dict[str, tuple[float, float]] = {
 }
 
 
-def crop_to_protocol(
-    motion: np.ndarray, min_len: int = 40, max_len: int = 196, unit: int = 4
-) -> np.ndarray | None:
+def crop_to_protocol(motion: np.ndarray, min_len: int = 40, max_len: int = 196, unit: int = 4) -> np.ndarray | None:
     """Enforce the paper's 40..196 frame window cropped to a multiple of 4."""
     T = motion.shape[0]
     if T < min_len:
@@ -198,10 +196,12 @@ def print_summary(semantic: dict | None, physical: dict | None) -> None:
     print("  RoMo Hands Evaluation Summary")
     print("=" * 68)
     if semantic is not None:
-        print(f"  Semantic (N={semantic['n_samples']}, {semantic['num_replications']} reps, pool={semantic['pool_size']}):")
+        print(
+            f"  Semantic (N={semantic['n_samples']}, {semantic['num_replications']} reps, pool={semantic['pool_size']}):"
+        )
         for k, v in semantic["r_precision"].items():
             c = semantic["r_precision_ci"][k]
-            print(f"    {k:<12s}: {v*100:6.2f}% ± {c*100:.2f}%")
+            print(f"    {k:<12s}: {v * 100:6.2f}% ± {c * 100:.2f}%")
         print(f"    {'MM-Dist(n)':<12s}: {semantic['mm_dist_norm']:6.4f} ± {semantic['mm_dist_norm_ci']:.4f}")
         print(f"    {'MM-Dist(L2)':<12s}: {semantic['mm_dist_raw']:6.2f} ± {semantic['mm_dist_raw_ci']:.2f}")
         print(f"    {'CLIP score':<12s}: {semantic['clip_score']:6.4f} ± {semantic['clip_score_ci']:.4f}")
@@ -290,7 +290,9 @@ def fetch_from_huggingface(
 def main() -> None:
     p = argparse.ArgumentParser(description="Evaluate text-to-hand motion models on RoMo Hands.")
     p.add_argument("--config", type=Path, default=None, help="YAML config file (e.g. eval_config.yaml)")
-    p.add_argument("--fetch", action="store_true", help="Auto-download missing TMR weights & test split from Hugging Face")
+    p.add_argument(
+        "--fetch", action="store_true", help="Auto-download missing TMR weights & test split from Hugging Face"
+    )
     p.add_argument("--tmr-ckpt", type=Path, default=None)
     p.add_argument("--mean", type=Path, default=None)
     p.add_argument("--std", type=Path, default=None)
@@ -405,21 +407,41 @@ def main() -> None:
 
         print(f"[2/4] Encoding {len(gt_motions)} motions...", flush=True)
         real_embs = encode_motions_batched(
-            evaluator, gt_motions, mean, std,
-            batch_size=batch_size, device=device, norm_scheme=norm_scheme, clip_sigma=clip_sigma,
+            evaluator,
+            gt_motions,
+            mean,
+            std,
+            batch_size=batch_size,
+            device=device,
+            norm_scheme=norm_scheme,
+            clip_sigma=clip_sigma,
         )
-        gen_embs = real_embs if args.gt_only else encode_motions_batched(
-            evaluator, gen_motions, mean, std,
-            batch_size=batch_size, device=device, norm_scheme=norm_scheme, clip_sigma=clip_sigma,
+        gen_embs = (
+            real_embs
+            if args.gt_only
+            else encode_motions_batched(
+                evaluator,
+                gen_motions,
+                mean,
+                std,
+                batch_size=batch_size,
+                device=device,
+                norm_scheme=norm_scheme,
+                clip_sigma=clip_sigma,
+            )
         )
         print(f"[3/4] Encoding {len(texts)} captions with T5 + TMR...", flush=True)
         text_embs = encode_texts_batched(evaluator, texts, batch_size=batch_size, device=device)
 
         print(f"[4/4] Computing semantic metrics ({num_replications} reps, pool={pool_size})...", flush=True)
         results["semantic"] = evaluate_semantic_metrics(
-            real_embs, gen_embs, text_embs,
-            num_replications=num_replications, pool_size=pool_size,
-            diversity_times=diversity_times, seed=seed,
+            real_embs,
+            gen_embs,
+            text_embs,
+            num_replications=num_replications,
+            pool_size=pool_size,
+            diversity_times=diversity_times,
+            seed=seed,
         )
 
     if not skip_physical:

@@ -44,16 +44,13 @@ Three.js-based viewer for displaying multiple animated characters in a 3D spatia
 ## Usage Example
 
 ```python
-from motion_toolbox.visualization.template_renderer import (
-    TemplateRenderer,
-    render_ground_plane_code
-)
+from motion_toolbox.visualization.template_renderer import TemplateRenderer, render_ground_plane_code
 import json
 
 # Prepare data
 scene_data = [
     {"glb": "animation1.glb", "position": [0, 0, 0], "label": "Walk"},
-    {"glb": "animation2.glb", "position": [2, 0, 0], "label": "Run"}
+    {"glb": "animation2.glb", "position": [2, 0, 0], "label": "Run"},
 ]
 
 # Create context
@@ -62,7 +59,7 @@ context = {
     "SCENE_DATA": json.dumps(scene_data, indent=8),
     "MATERIAL_TYPE": "phong",
     "MESH_COLOR_HEX": "0x6495ED",
-    "GROUND_PLANE_CODE": render_ground_plane_code(checkerboard=True)
+    "GROUND_PLANE_CODE": render_ground_plane_code(checkerboard=True),
 }
 
 # Render template

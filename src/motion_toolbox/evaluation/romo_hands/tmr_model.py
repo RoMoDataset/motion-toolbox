@@ -25,9 +25,7 @@ class SinusoidalPositionalEncoding(nn.Module):
         self.dropout = nn.Dropout(p=dropout)
         pe = torch.zeros(max_len, d_model)
         position = torch.arange(0, max_len, dtype=torch.float).unsqueeze(1)
-        div_term = torch.exp(
-            torch.arange(0, d_model, 2).float() * (-math.log(10000.0) / d_model)
-        )
+        div_term = torch.exp(torch.arange(0, d_model, 2).float() * (-math.log(10000.0) / d_model))
         pe[:, 0::2] = torch.sin(position * div_term)
         pe[:, 1::2] = torch.cos(position * div_term)
         self.register_buffer("pe", pe.unsqueeze(0))
@@ -63,16 +61,12 @@ class SDPAEncoderLayer(nn.Module):
         self.dropout2 = nn.Dropout(dropout)
         self.dropout3 = nn.Dropout(dropout)
 
-    def forward(
-        self, x: torch.Tensor, attn_mask: torch.Tensor | None = None
-    ) -> torch.Tensor:
+    def forward(self, x: torch.Tensor, attn_mask: torch.Tensor | None = None) -> torch.Tensor:
         B, T, D = x.shape
         qkv = self.qkv_proj(x).view(B, T, 3, self.n_heads, self.d_head).permute(2, 0, 3, 1, 4)
         q, k, v = qkv[0].contiguous(), qkv[1].contiguous(), qkv[2].contiguous()
         sdpa_mask = attn_mask.view(B, 1, 1, T) if attn_mask is not None else None
-        attn_out = F.scaled_dot_product_attention(
-            q, k, v, attn_mask=sdpa_mask, dropout_p=0.0, is_causal=False
-        )
+        attn_out = F.scaled_dot_product_attention(q, k, v, attn_mask=sdpa_mask, dropout_p=0.0, is_causal=False)
         attn_out = attn_out.transpose(1, 2).contiguous().view(B, T, D)
         attn_out = self.out_proj(attn_out)
 
@@ -93,10 +87,7 @@ class SDPATransformerEncoder(nn.Module):
     ):
         super().__init__()
         self.layers = nn.ModuleList(
-            [
-                SDPAEncoderLayer(d_model, n_heads, dim_feedforward, dropout, activation)
-                for _ in range(num_layers)
-            ]
+            [SDPAEncoderLayer(d_model, n_heads, dim_feedforward, dropout, activation) for _ in range(num_layers)]
         )
 
     def forward(
@@ -155,9 +146,7 @@ class TMRBranchEncoder(nn.Module):
 
         self.ln = nn.LayerNorm(latent_dim)
 
-    def forward(
-        self, x: torch.Tensor, mask: torch.Tensor | None = None
-    ) -> tuple[torch.Tensor, torch.Tensor]:
+    def forward(self, x: torch.Tensor, mask: torch.Tensor | None = None) -> tuple[torch.Tensor, torch.Tensor]:
         B = x.size(0)
         x = self.pos_enc(self.input_proj(x))
         x = torch.cat(
@@ -195,9 +184,7 @@ class FrozenT5Encoder:
         except Exception:
             self._tokenizer = T5Tokenizer.from_pretrained(self.model_name, legacy=True)
         try:
-            self._model = T5EncoderModel.from_pretrained(
-                self.model_name, attn_implementation="sdpa"
-            )
+            self._model = T5EncoderModel.from_pretrained(self.model_name, attn_implementation="sdpa")
         except (TypeError, ValueError):
             self._model = T5EncoderModel.from_pretrained(self.model_name)
         self._model.eval()
@@ -206,9 +193,7 @@ class FrozenT5Encoder:
         self._model.to(device)
 
     @torch.no_grad()
-    def encode(
-        self, texts: Sequence[str], device: torch.device
-    ) -> tuple[torch.Tensor, torch.Tensor]:
+    def encode(self, texts: Sequence[str], device: torch.device) -> tuple[torch.Tensor, torch.Tensor]:
         self._ensure_loaded(device)
         tok = self._tokenizer(
             list(texts),
@@ -275,9 +260,7 @@ class HandTMREvaluator(nn.Module):
         self.t5 = FrozenT5Encoder(model_name=t5_model_name, max_length=max_text_len)
 
     @torch.no_grad()
-    def encode_motion(
-        self, motion_201: torch.Tensor, mask: torch.Tensor | None = None
-    ) -> torch.Tensor:
+    def encode_motion(self, motion_201: torch.Tensor, mask: torch.Tensor | None = None) -> torch.Tensor:
         """Return deterministic latent embedding ``mu`` of shape ``[B, latent_dim]``."""
         mu, _ = self.motion_encoder(motion_201, mask)
         return mu
@@ -302,9 +285,7 @@ class HandTMREvaluator(nn.Module):
         return cleaned
 
     @classmethod
-    def from_checkpoint(
-        cls, checkpoint_path: str, device: str | torch.device = "cpu"
-    ) -> HandTMREvaluator:
+    def from_checkpoint(cls, checkpoint_path: str, device: str | torch.device = "cpu") -> HandTMREvaluator:
         """Load either an exported ``romo_hands_tmr_eval.pt`` or a Lightning ``.ckpt``."""
         ckpt = torch.load(checkpoint_path, map_location="cpu", weights_only=False)
         cfg = ckpt.get("config") or ckpt.get("hyper_parameters") or {}

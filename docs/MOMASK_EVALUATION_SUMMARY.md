@@ -126,9 +126,7 @@ Caption → Word embeddings (GloVe 300d) + POS one-hot
 ### 3.4 Co-embedding API
 
 ```python
-text_emb, motion_emb = eval_wrapper.get_co_embeddings(
-    word_embs, pos_ohot, cap_lens, motions, m_lens
-)
+text_emb, motion_emb = eval_wrapper.get_co_embeddings(word_embs, pos_ohot, cap_lens, motions, m_lens)
 ```
 
 **Note:** Outputs are **reordered** by descending motion length (for packed sequences). Order does not match input order.

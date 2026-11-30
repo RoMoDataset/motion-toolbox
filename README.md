@@ -48,9 +48,9 @@ dataset = Format272Dataset("path/to/your/272d/folder")
 loader = DataLoader(dataset, batch_size=8, shuffle=True, collate_fn=motion_collate)
 
 for batch in loader:
-    rotations = batch["joint_rotations"]    # (B, T_max, J, 3) torch.float32
+    rotations = batch["joint_rotations"]  # (B, T_max, J, 3) torch.float32
     translation = batch["root_translation"]  # (B, T_max, 3)
-    mask = batch["mask"]                     # (B, T_max) bool
+    mask = batch["mask"]  # (B, T_max) bool
 
 # Render one HTML viewer per sample for the first eight items
 Visualizer().visualize_batch(dataset, output_dir="outputs/preview", limit=8)
@@ -168,17 +168,19 @@ import numpy as np
 from motion_toolbox import Motion, Skeleton
 
 # Define skeleton structure
-joint_names = ('root', 'spine', 'head')
+joint_names = ("root", "spine", "head")
 parent_indices = (None, 0, 1)  # spine parents to root, head to spine
 offsets = np.array([[0, 0, 0], [0, 1, 0], [0, 0.5, 0]])
 
 skeleton = Skeleton(joint_names, parent_indices, offsets)
 
 # Create motion with quaternion rotations (w, x, y, z format)
-quaternion_rotations = np.array([
-    [[1, 0, 0, 0], [0.9, 0.1, 0, 0], [1, 0, 0, 0]],  # Frame 1
-    [[1, 0, 0, 0], [0.8, 0.2, 0, 0], [0.9, 0.1, 0, 0]]   # Frame 2
-])
+quaternion_rotations = np.array(
+    [
+        [[1, 0, 0, 0], [0.9, 0.1, 0, 0], [1, 0, 0, 0]],  # Frame 1
+        [[1, 0, 0, 0], [0.8, 0.2, 0, 0], [0.9, 0.1, 0, 0]],  # Frame 2
+    ]
+)
 
 root_translation = np.array([[0, 0, 0], [0.1, 0, 0]])
 
@@ -190,10 +192,12 @@ print(f"Motion: {motion}")  # Motion: Motion(2 frames, 3 joints, 30.0fps, 0.1s)
 
 ```python
 # Motion class natively stores rotations as axis-angles
-axis_angle_rotations = np.array([
-    [[0.0, 0.0, 0.0], [0.1, 0.0, 0.0], [0.0, 0.0, 0.0]],  # Frame 1: spine tilts forward 0.1 rad
-    [[0.0, 0.0, 0.0], [0.2, 0.0, 0.0], [0.1, 0.0, 0.0]]   # Frame 2: more tilt
-])
+axis_angle_rotations = np.array(
+    [
+        [[0.0, 0.0, 0.0], [0.1, 0.0, 0.0], [0.0, 0.0, 0.0]],  # Frame 1: spine tilts forward 0.1 rad
+        [[0.0, 0.0, 0.0], [0.2, 0.0, 0.0], [0.1, 0.0, 0.0]],  # Frame 2: more tilt
+    ]
+)
 
 # Direct creation with axis-angle rotations
 motion = Motion(axis_angle_rotations, root_translation, skeleton, framerate=30.0)
@@ -249,12 +253,7 @@ motion_back = Motion.from_torch(*motion_torch, skeleton)  # Convert back to Moti
 ### Rotation Utilities
 
 ```python
-from motion_toolbox import (
-    axis_angle_to_quaternion, 
-    quaternion_to_axis_angle,
-    q_multiply, 
-    q_rotate
-)
+from motion_toolbox import axis_angle_to_quaternion, quaternion_to_axis_angle, q_multiply, q_rotate
 
 # Convert between rotation formats
 axis_angle = np.array([0.5, 0.0, 1.0])  # 0.5 rad around X, 1.0 rad around Z
@@ -277,33 +276,34 @@ rotated_vector = q_rotate(quaternion, vector)
 from motion_toolbox.converters import get_motion_converter
 
 # Convert Motion to HumanML3D format
-converter = get_motion_converter('motion2humanml3d')
+converter = get_motion_converter("motion2humanml3d")
 humanml_data = converter.convert(motion)  # Returns numpy array
 print(f"HumanML3D features shape: {humanml_data.shape}")
 
 # Convert Motion to AxisAngle representation
-axis_converter = get_motion_converter('motion2axis_angle')
+axis_converter = get_motion_converter("motion2axis_angle")
 axis_motion = axis_converter.convert(motion)
 print(f"Axis-angle rotations shape: {axis_motion.joint_rotations.shape}")
 
 # File-based processing with automatic serialization
 import tempfile
+
 with tempfile.TemporaryDirectory() as tmpdir:
     # Save motion and convert through files
-    torch.save(motion, 'input.pt')
-    result = converter.process('input.pt', tmpdir + '/')
+    torch.save(motion, "input.pt")
+    result = converter.process("input.pt", tmpdir + "/")
     print(f"Conversion result saved to: {result}")
 
 # Available converters
 converters = [
-    'motion2humanml3d',      # Motion → HumanML3D features
-    'humanml3d2motion',      # HumanML3D → Motion  
-    'gvhmr2motion',          # GVHMR → Motion
-    'smpl2motion',           # SMPL positions → Motion
-    'motion2stmc205',        # Motion → STMC 205D features
-    'stmc2052motion',        # STMC 205D → Motion
-    'motion2align',          # Motion → ALIGN 232D features
-    'align2motion',          # ALIGN 232D → Motion
+    "motion2humanml3d",  # Motion → HumanML3D features
+    "humanml3d2motion",  # HumanML3D → Motion
+    "gvhmr2motion",  # GVHMR → Motion
+    "smpl2motion",  # SMPL positions → Motion
+    "motion2stmc205",  # Motion → STMC 205D features
+    "stmc2052motion",  # STMC 205D → Motion
+    "motion2align",  # Motion → ALIGN 232D features
+    "align2motion",  # ALIGN 232D → Motion
 ]
 ```
 

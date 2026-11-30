@@ -64,10 +64,10 @@ import numpy as np
 from pathlib import Path
 
 smpl_params = {
-    'pose_body': pose_body,      # (frames, 21*3)
-    'root_orient': root_orient,  # (frames, 3)
-    'trans': trans,              # (frames, 3)
-    'betas': betas,              # (10,)
+    "pose_body": pose_body,  # (frames, 21*3)
+    "root_orient": root_orient,  # (frames, 3)
+    "trans": trans,  # (frames, 3)
+    "betas": betas,  # (10,)
 }
 
 body_model_path = str(Path.home() / ".motion_toolbox" / "datasets" / "body_models_clean_pkl")
@@ -83,7 +83,7 @@ from motion_toolbox.converters.motion_converters import Format272ToMotionConvert
 # Convert to Motion (with 24 joints for SMPL compatibility)
 converter = Format272ToMotionConverter(
     framerate=30.0,
-    body_model_path=body_model_path  # Important: Enables 24-joint output!
+    body_model_path=body_model_path,  # Important: Enables 24-joint output!
 )
 motion = converter.convert(motion_272)
 

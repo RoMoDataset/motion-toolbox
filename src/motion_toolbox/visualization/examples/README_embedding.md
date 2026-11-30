@@ -13,7 +13,7 @@ Generate complete HTML files with embedded visualizations:
 from motion_toolbox.visualization import Visualizer
 
 vis = Visualizer()
-vis.visualize(motion_data, "output.html", mode='skeleton')
+vis.visualize(motion_data, "output.html", mode="skeleton")
 ```
 
 Best for:
@@ -28,7 +28,7 @@ Export motion data as JSON for custom frontend integration:
 from motion_toolbox.visualization import Visualizer
 
 vis = Visualizer()
-scene_data = vis.to_scene_data(motion_data, mode='skeleton')
+scene_data = vis.to_scene_data(motion_data, mode="skeleton")
 
 # scene_data is a JSON-serializable dict:
 # {
@@ -41,6 +41,7 @@ scene_data = vis.to_scene_data(motion_data, mode='skeleton')
 # }
 
 import json
+
 json_str = json.dumps(scene_data)  # Send to frontend
 ```
 
@@ -62,11 +63,12 @@ from motion_toolbox.visualization import Visualizer
 
 app = Flask(__name__)
 
-@app.route('/api/motion/<motion_id>')
+
+@app.route("/api/motion/<motion_id>")
 def get_motion(motion_id):
     motion_data = load_motion_from_db(motion_id)
     vis = Visualizer()
-    scene_data = vis.to_scene_data(motion_data, mode='skeleton')
+    scene_data = vis.to_scene_data(motion_data, mode="skeleton")
     return jsonify(scene_data)
 ```
 
@@ -78,11 +80,12 @@ from motion_toolbox.visualization import Visualizer
 
 app = FastAPI()
 
+
 @app.get("/motion/{motion_id}")
 async def get_motion(motion_id: str):
     motion_data = await load_motion(motion_id)
     vis = Visualizer()
-    scene_data = vis.to_scene_data(motion_data, mode='skeleton')
+    scene_data = vis.to_scene_data(motion_data, mode="skeleton")
     return scene_data  # FastAPI auto-serializes to JSON
 ```
 
@@ -92,10 +95,11 @@ async def get_motion(motion_id: str):
 from django.http import JsonResponse
 from motion_toolbox.visualization import Visualizer
 
+
 def motion_view(request, motion_id):
     motion_data = Motion.objects.get(id=motion_id).get_data()
     vis = Visualizer()
-    scene_data = vis.to_scene_data(motion_data, mode='skeleton')
+    scene_data = vis.to_scene_data(motion_data, mode="skeleton")
     return JsonResponse(scene_data)
 ```
 
@@ -201,7 +205,7 @@ For mesh visualizations, it's recommended to:
 
 ```python
 # Backend: Generate GLB
-vis.visualize(motion_data, "static/motions/motion_123.glb", mode='mesh')
+vis.visualize(motion_data, "static/motions/motion_123.glb", mode="mesh")
 
 # Frontend: Load GLB with model-viewer or Three.js GLTFLoader
 ```

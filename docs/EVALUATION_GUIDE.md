@@ -316,7 +316,7 @@ print(f"Dynamic score: {report.physical_metrics['dynamic_score'].ratio:.1%}")
 
 ```python
 # Get per-frame data
-metric_result = report.physical_metrics['foot_skating_hoidini_joint']
+metric_result = report.physical_metrics["foot_skating_hoidini_joint"]
 per_frame_values = metric_result.per_frame  # Array of values per frame
 per_joint_values = metric_result.per_joint  # Array of values per joint
 sequence_avg = metric_result.sequence_average  # Overall average
@@ -332,11 +332,7 @@ print(f"Total contact frames: {metadata['total_contact_frames']}")
 
 ```python
 # Evaluate different motion variants
-motions = {
-    'original': original_motion,
-    'filtered': filtered_motion,
-    'refined': refined_motion
-}
+motions = {"original": original_motion, "filtered": filtered_motion, "refined": refined_motion}
 
 # Load evaluator once
 evaluator = MotionEvaluator.from_config_file("configs/evaluation/final.yaml")
@@ -346,13 +342,14 @@ results = {}
 for name, motion in motions.items():
     report = evaluator.evaluate(motion)
     results[name] = {
-        'foot_skating': report.physical_metrics['foot_skating_hoidini_joint'].ratio,
-        'jerk': report.physical_metrics['jerk_mean'].ratio,
-        'dynamic': report.physical_metrics['dynamic_score'].ratio,
+        "foot_skating": report.physical_metrics["foot_skating_hoidini_joint"].ratio,
+        "jerk": report.physical_metrics["jerk_mean"].ratio,
+        "dynamic": report.physical_metrics["dynamic_score"].ratio,
     }
 
 # Compare results
 import pandas as pd
+
 df = pd.DataFrame(results).T
 print(df)
 ```
@@ -404,35 +401,36 @@ To implement custom evaluation metrics:
 from evaluation.metrics.base import BaseMetric, MetricResult
 import numpy as np
 
+
 class MyCustomMetric(BaseMetric):
     """Custom metric implementation."""
-    
+
     CONVENTIONS = {
         "my_convention": {
             "name": "My Convention",
             "description": "Custom metric convention",
             "default_params": {
                 "threshold": 1.0,
-            }
+            },
         }
     }
-    
+
     def compute(self, motion: Motion, convention: str) -> MetricResult:
         # Your metric calculation
         per_frame = np.zeros(motion.num_frames)
         per_joint = np.zeros(motion.num_joints)
-        
+
         # Calculate ratio
-        frames_with_issue = np.sum(per_frame > self.params['threshold'])
+        frames_with_issue = np.sum(per_frame > self.params["threshold"])
         ratio = frames_with_issue / motion.num_frames
-        
+
         return MetricResult(
             per_frame=per_frame,
             per_joint=per_joint,
             frame_average=per_frame,
             sequence_average=float(np.mean(per_frame)),
-            metadata={"threshold": self.params['threshold']},
-            ratio=float(ratio)
+            metadata={"threshold": self.params["threshold"]},
+            ratio=float(ratio),
         )
 ```
 
@@ -480,22 +478,22 @@ from motion_toolbox.converters import get_motion_converter
 data_dir = Path("outputs/sample_data/gvhmr")
 output_dir = Path("outputs/batch_evaluation")
 evaluator = MotionEvaluator.from_config_file("configs/evaluation/final.yaml")
-converter = get_motion_converter('gvhmr2motion')
+converter = get_motion_converter("gvhmr2motion")
 
 # Batch evaluate
 for data_file in data_dir.glob("*.pt"):
     print(f"Evaluating {data_file.name}...")
-    
+
     # Convert to Motion
     motion = converter.convert(str(data_file))
-    
+
     # Evaluate
     report = evaluator.evaluate(motion)
-    
+
     # Save results
     output_path = output_dir / data_file.stem
     output_path.mkdir(parents=True, exist_ok=True)
-    
+
     # Generate report (using gvhmr_motion_evaluation.py for HTML generation)
     print(f"  Foot skating: {report.physical_metrics['foot_skating_hoidini_joint'].ratio:.1%}")
     print(f"  Jerk: {report.physical_metrics['jerk_mean'].ratio:.1%}")

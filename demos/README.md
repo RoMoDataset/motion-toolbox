@@ -93,10 +93,10 @@ create_keyframe_overlay(
     motion_path="your_motion.pt",
     output_html_path="output/keyframe_overlay.html",
     body_model_path="~/.motion_toolbox/datasets/body_models_clean_pkl",
-    num_keyframes=15,          # More keyframes for denser trail
-    keyframe_opacity=0.3,      # More transparent
-    mesh_color='white',        # or 'blue', 'clay', 'grey'
-    material_type='physical',  # or 'phong', 'lambert'
+    num_keyframes=15,  # More keyframes for denser trail
+    keyframe_opacity=0.3,  # More transparent
+    mesh_color="white",  # or 'blue', 'clay', 'grey'
+    material_type="physical",  # or 'phong', 'lambert'
 )
 ```
 
@@ -151,12 +151,11 @@ create_spatial_animation_grid(
     output_dir="outputs/my_viz/glbs",
     output_html_path="outputs/my_viz/viewer.html",
     body_model_path="~/.motion_toolbox/datasets/body_models_clean_pkl",
-    
     # Customize appearance
-    material_type="physical",      # or "phong", "lambert"
-    mesh_color="blue",             # or "white", "clay", "grey"
-    checkerboard_floor=True,       # or False for solid floor
-    spacing=2.5,                   # meters between characters
+    material_type="physical",  # or "phong", "lambert"
+    mesh_color="blue",  # or "white", "clay", "grey"
+    checkerboard_floor=True,  # or False for solid floor
+    spacing=2.5,  # meters between characters
 )
 ```
 
@@ -169,12 +168,11 @@ create_separate_viewers_grid(
     motion_paths=["motion1.pt", "motion2.pt"],
     output_html_path="outputs/grid.html",
     body_model_path="~/.motion_toolbox/datasets/body_models_clean_pkl",
-    
     # Customize layout
-    grid_cols=2,                   # number of columns
-    labels=["Anim 1", "Anim 2"],   # optional labels
-    viewer_width=600,              # pixels
-    viewer_height=600,             # pixels
+    grid_cols=2,  # number of columns
+    labels=["Anim 1", "Anim 2"],  # optional labels
+    viewer_width=600,  # pixels
+    viewer_height=600,  # pixels
 )
 ```
 
@@ -187,14 +185,13 @@ create_keyframe_overlay(
     motion_path="single_motion.pt",
     output_html_path="outputs/overlay.html",
     body_model_path="~/.motion_toolbox/datasets/body_models_clean_pkl",
-    
     # Customize keyframes and appearance
-    num_keyframes=10,              # number of keyframe poses
-    keyframe_opacity=0.5,          # 0.0 to 1.0
-    sampling_strategy="uniform",   # keyframe selection method
-    material_type="physical",      # or "phong", "lambert"
-    mesh_color="blue",             # or "white", "clay", "grey"
-    checkerboard_floor=True,       # or False for solid floor
+    num_keyframes=10,  # number of keyframe poses
+    keyframe_opacity=0.5,  # 0.0 to 1.0
+    sampling_strategy="uniform",  # keyframe selection method
+    material_type="physical",  # or "phong", "lambert"
+    mesh_color="blue",  # or "white", "clay", "grey"
+    checkerboard_floor=True,  # or False for solid floor
 )
 ```
 

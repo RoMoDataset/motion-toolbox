@@ -111,6 +111,7 @@ vis.visualize(positions, "joints.html")
 
 # 5. Motion Object
 from motion_toolbox.core import Motion, Skeleton
+
 skeleton = Skeleton.from_humanml3d()
 motion = Motion(rotations, translation, skeleton)
 vis.visualize(motion, "motion.html")
@@ -120,23 +121,23 @@ vis.visualize(motion, "motion.html")
 
 ```python
 # Skeleton mode (fast, works with all formats)
-vis.visualize(data, "skeleton.html", mode='skeleton')
+vis.visualize(data, "skeleton.html", mode="skeleton")
 
 # Mesh mode (requires compatible format)
-vis.visualize(motion, "mesh.html", mode='mesh', body_model='smpl')
+vis.visualize(motion, "mesh.html", mode="mesh", body_model="smpl")
 
 # AUTO mode (intelligent default)
-vis.visualize(data, "auto.html", mode='auto')
+vis.visualize(data, "auto.html", mode="auto")
 ```
 
 ### Body Models
 
 ```python
 # SMPL (24 joints, academic datasets)
-vis.visualize(motion, "smpl.html", mode='mesh', body_model='smpl')
+vis.visualize(motion, "smpl.html", mode="mesh", body_model="smpl")
 
 # MHR (53+ joints, high-fidelity)
-vis.visualize(mhr_motion, "mhr.html", mode='mesh', body_model='mhr')
+vis.visualize(mhr_motion, "mhr.html", mode="mesh", body_model="mhr")
 ```
 
 ## SMPL Mesh Visualization
@@ -161,11 +162,11 @@ vis = Visualizer()
 # Visualize 272D as SMPL mesh
 data_272d = np.random.randn(100, 272)
 vis.visualize(
-    data_272d, 
+    data_272d,
     "output.html",
-    mode='mesh',
-    body_model='smpl',
-    body_model_path='/path/to/smpl/models'  # Optional, uses default if omitted
+    mode="mesh",
+    body_model="smpl",
+    body_model_path="/path/to/smpl/models",  # Optional, uses default if omitted
 )
 
 # Visualize Motion object as SMPL mesh
@@ -174,9 +175,9 @@ from motion_toolbox.core import Motion, Skeleton
 skeleton = Skeleton.from_smpl()
 rotations = np.random.randn(100, 24, 3) * 0.1
 translation = np.zeros((100, 3))
-motion = Motion(rotations, translation, skeleton, floor_alignment='joint')
+motion = Motion(rotations, translation, skeleton, floor_alignment="joint")
 
-vis.visualize(motion, "smpl_mesh.html", mode='mesh', body_model='smpl')
+vis.visualize(motion, "smpl_mesh.html", mode="mesh", body_model="smpl")
 ```
 
 ### Note on 263D (HumanML3D) Format
@@ -192,7 +193,7 @@ vis.visualize(motion, "smpl_mesh.html", mode='mesh', body_model='smpl')
 
 1. **Use skeleton visualization** (recommended, fast):
 ```python
-vis.visualize(data_263d, "output.html", mode='skeleton')
+vis.visualize(data_263d, "output.html", mode="skeleton")
 ```
 
 2. **Convert to 272D first** (if you need mesh):
@@ -201,7 +202,7 @@ from motion_toolbox.converters import HumanML3DTo272Converter
 
 converter = HumanML3DTo272Converter()
 data_272d = converter.convert(data_263d)
-vis.visualize(data_272d, "output.html", mode='mesh', body_model='smpl')
+vis.visualize(data_272d, "output.html", mode="mesh", body_model="smpl")
 ```
 
 3. **Run SMPLify manually** (expensive, for production):
@@ -222,13 +223,13 @@ SMPL mesh visualization generates:
 
 ```python
 # Automatic fallback to skeleton
-vis = Visualizer(on_incompatible='auto_skeleton')
-vis.visualize(data, "output.html", mode='mesh')  # Falls back if needed
+vis = Visualizer(on_incompatible="auto_skeleton")
+vis.visualize(data, "output.html", mode="mesh")  # Falls back if needed
 
 # Strict mode (raise errors)
-vis = Visualizer(on_incompatible='error')
+vis = Visualizer(on_incompatible="error")
 try:
-    vis.visualize(data, "output.html", mode='mesh')
+    vis.visualize(data, "output.html", mode="mesh")
 except IncompatibleFormatError as e:
     print(f"Error: {e}")
 ```
@@ -237,10 +238,11 @@ except IncompatibleFormatError as e:
 
 ```python
 # Export as JSON for web apps
-scene_data = vis.to_scene_data(data, mode='skeleton')
+scene_data = vis.to_scene_data(data, mode="skeleton")
 
 # Use in Flask/FastAPI/Django
 import json
+
 json_str = json.dumps(scene_data)
 
 # scene_data contains:
@@ -264,10 +266,10 @@ data = np.load("path/to/humanml3d/000001.npy")
 vis = Visualizer()
 
 # Skeleton visualization
-vis.visualize(data, "humanml3d_skeleton.html", mode='skeleton')
+vis.visualize(data, "humanml3d_skeleton.html", mode="skeleton")
 
 # Try mesh (will warn about SMPLify)
-vis.visualize(data, "humanml3d_mesh.html", mode='mesh', body_model='smpl')
+vis.visualize(data, "humanml3d_mesh.html", mode="mesh", body_model="smpl")
 ```
 
 ### Using Motion Objects
@@ -298,7 +300,7 @@ vis.visualize(data, "preview.html")  # Auto-everything
 # Generate multiple visualizations
 for motion_id in motion_ids:
     data = load_motion(motion_id)
-    vis.visualize(data, f"study/{motion_id}.html", mode='skeleton')
+    vis.visualize(data, f"study/{motion_id}.html", mode="skeleton")
 ```
 
 ### 3. Web Application
@@ -309,10 +311,11 @@ from motion_toolbox.visualization import Visualizer
 app = Flask(__name__)
 vis = Visualizer()
 
-@app.route('/api/motion/<id>')
+
+@app.route("/api/motion/<id>")
 def get_motion(id):
     data = load_motion(id)
-    return jsonify(vis.to_scene_data(data, mode='skeleton'))
+    return jsonify(vis.to_scene_data(data, mode="skeleton"))
 ```
 
 ### 4. Batch Processing
@@ -335,19 +338,20 @@ for data_file in glob.glob("data/*.npy"):
 ### Format Not Detected
 ```python
 # Use format hint
-vis.visualize(data, "output.html", format='263d')
+vis.visualize(data, "output.html", format="263d")
 ```
 
 ### SMPLify Required Error
 ```python
 # Option 1: Use skeleton mode
-vis.visualize(data, "output.html", mode='skeleton')
+vis.visualize(data, "output.html", mode="skeleton")
 
 # Option 2: Convert to 272D first
 from motion_toolbox.converters import HumanML3DTo272Converter
+
 converter = HumanML3DTo272Converter()
 data_272d = converter.convert(data_263d)
-vis.visualize(data_272d, "output.html", mode='mesh')
+vis.visualize(data_272d, "output.html", mode="mesh")
 ```
 
 ### Body Model Path Not Found

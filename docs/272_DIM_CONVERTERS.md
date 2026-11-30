@@ -138,6 +138,7 @@ converter = get_motion_converter("format272tosmpl", body_model_path="/path/to/mo
 
 # List all available converters
 from motion_toolbox.converters.motion_converters import list_converters
+
 print(list_converters())
 ```
 

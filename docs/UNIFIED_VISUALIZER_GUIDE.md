@@ -61,6 +61,7 @@ vis.visualize(data_272d, "272d_skeleton.html")
 
 # Motion object
 from motion_toolbox.core import Motion, Skeleton
+
 motion = Motion(rotations, translation, Skeleton.from_humanml3d())
 vis.visualize(motion, "motion.html")
 
@@ -73,24 +74,24 @@ vis.visualize(positions, "joints.html")
 
 ```python
 # Skeleton visualization (fast, works for all formats)
-vis.visualize(data, "skeleton.html", mode='skeleton')
+vis.visualize(data, "skeleton.html", mode="skeleton")
 
 # Mesh visualization (requires compatible format)
-vis.visualize(motion, "mesh.html", mode='mesh', body_model='smpl')
+vis.visualize(motion, "mesh.html", mode="mesh", body_model="smpl")
 
 # Auto mode (chooses best option)
-vis.visualize(data, "auto.html", mode='auto')
+vis.visualize(data, "auto.html", mode="auto")
 ```
 
 ### Choose Body Model
 
 ```python
 # SMPL mesh (24 joints, widely used)
-vis.visualize(motion, "smpl.html", mode='mesh', body_model='smpl')
+vis.visualize(motion, "smpl.html", mode="mesh", body_model="smpl")
 
 # MHR mesh (53 joints, high-fidelity)
 # Note: MHR requires special setup
-vis.visualize(mhr_motion, "mhr.html", mode='mesh', body_model='mhr')
+vis.visualize(mhr_motion, "mhr.html", mode="mesh", body_model="mhr")
 ```
 
 ## Advanced Configuration
@@ -100,9 +101,9 @@ vis.visualize(mhr_motion, "mhr.html", mode='mesh', body_model='mhr')
 ```python
 vis = Visualizer(
     body_model_path="/path/to/smpl/models",
-    default_mode='skeleton',  # 'skeleton', 'mesh', 'auto'
-    default_body_model='smpl',  # 'smpl', 'mhr'
-    on_incompatible='auto_skeleton',  # 'error' or 'auto_skeleton'
+    default_mode="skeleton",  # 'skeleton', 'mesh', 'auto'
+    default_body_model="smpl",  # 'smpl', 'mhr'
+    on_incompatible="auto_skeleton",  # 'error' or 'auto_skeleton'
 )
 ```
 
@@ -112,7 +113,7 @@ vis = Visualizer(
 vis.visualize(
     data,
     "output.html",
-    mode='skeleton',
+    mode="skeleton",
     fps=30,  # Frames per second
     title="My Custom Animation",
     # Additional options passed to backend
@@ -123,14 +124,14 @@ vis.visualize(
 
 ```python
 # Automatic fallback to skeleton
-vis = Visualizer(on_incompatible='auto_skeleton')
-vis.visualize(joint_positions, "output.html", mode='mesh')
+vis = Visualizer(on_incompatible="auto_skeleton")
+vis.visualize(joint_positions, "output.html", mode="mesh")
 # → Falls back to skeleton (joints lack rotation info)
 
 # Strict mode - raise error
-vis = Visualizer(on_incompatible='error')
+vis = Visualizer(on_incompatible="error")
 try:
-    vis.visualize(joint_positions, "output.html", mode='mesh')
+    vis.visualize(joint_positions, "output.html", mode="mesh")
 except IncompatibleFormatError as e:
     print(f"Error: {e}")
     # Provides clear message with suggestions
@@ -177,10 +178,11 @@ in `Motion.from_quaternions`).
 vis = Visualizer()
 
 # Export as JSON-serializable dict
-scene_data = vis.to_scene_data(motion_data, mode='skeleton')
+scene_data = vis.to_scene_data(motion_data, mode="skeleton")
 
 # Use in Flask/FastAPI/Django
 import json
+
 json_str = json.dumps(scene_data)
 
 # scene_data contains:
@@ -198,11 +200,12 @@ from motion_toolbox.visualization import Visualizer
 
 app = Flask(__name__)
 
-@app.route('/api/motion/<motion_id>')
+
+@app.route("/api/motion/<motion_id>")
 def get_motion(motion_id):
     motion_data = load_motion(motion_id)
     vis = Visualizer()
-    scene_data = vis.to_scene_data(motion_data, mode='skeleton')
+    scene_data = vis.to_scene_data(motion_data, mode="skeleton")
     return jsonify(scene_data)
 ```
 
@@ -296,19 +299,23 @@ class Visualizer:
 ```python
 # Quick visualization
 from motion_toolbox.visualization import visualize
-visualize(data, "output.html", mode='skeleton')
+
+visualize(data, "output.html", mode="skeleton")
 
 # Quick skeleton visualization
 from motion_toolbox.visualization import visualize_skeleton
+
 visualize_skeleton(positions, "skeleton.html")
 
 # Quick mesh visualization
 from motion_toolbox.visualization import visualize_mesh
-visualize_mesh(motion, "mesh.html", body_model='smpl')
+
+visualize_mesh(motion, "mesh.html", body_model="smpl")
 
 # Quick scene data export
 from motion_toolbox.visualization import export_scene_data
-scene = export_scene_data(data, mode='skeleton')
+
+scene = export_scene_data(data, mode="skeleton")
 ```
 
 ## Examples

@@ -92,17 +92,9 @@ metric_configs = [
         "name": "foot_skating_height",
         "metric": "foot_skating",
         "convention": "height_based_contact",
-        "params": {
-            "velocity_threshold": 0.02,
-            "contact_height_threshold": 0.05
-        }
+        "params": {"velocity_threshold": 0.02, "contact_height_threshold": 0.05},
     },
-    {
-        "name": "jerk_standard",
-        "metric": "jerk",
-        "convention": "standard_jerk",
-        "params": {}
-    }
+    {"name": "jerk_standard", "metric": "jerk", "convention": "standard_jerk", "params": {}},
 ]
 
 # Create evaluator
@@ -115,11 +107,7 @@ print(f"Height-based foot skating: {report.physical_metrics['foot_skating_height
 ### Basic Registry Usage
 
 ```python
-from motion_toolbox.evaluation import (
-    MetricConvention,
-    MetricRegistry,
-    ModernMotionEvaluator
-)
+from motion_toolbox.evaluation import MetricConvention, MetricRegistry, ModernMotionEvaluator
 
 # Create evaluator with default settings
 evaluator = ModernMotionEvaluator()
@@ -135,15 +123,10 @@ configs = {
     "foot_skating": {
         "convention": MetricConvention.HEIGHT_BASED_CONTACT,
         "velocity_threshold": 0.02,
-        "contact_height_threshold": 0.05
+        "contact_height_threshold": 0.05,
     },
-    "jerk": {
-        "convention": MetricConvention.RMS_JERK
-    },
-    "ground_penetration": {
-        "convention": MetricConvention.SIMPLE_HEIGHT_CHECK,
-        "ground_height": 0.0
-    }
+    "jerk": {"convention": MetricConvention.RMS_JERK},
+    "ground_penetration": {"convention": MetricConvention.SIMPLE_HEIGHT_CHECK, "ground_height": 0.0},
 }
 
 evaluator = ModernMotionEvaluator(metric_configs=configs)
@@ -177,10 +160,7 @@ report = rms_evaluator.evaluate_motion(motion)
 ```python
 # Create and use individual metrics
 foot_metric = MetricRegistry.create_metric(
-    "foot_skating",
-    MetricConvention.DISPLACEMENT_BASED_CONTACT,
-    velocity_threshold=0.02,
-    displacement_threshold=0.01
+    "foot_skating", MetricConvention.DISPLACEMENT_BASED_CONTACT, velocity_threshold=0.02, displacement_threshold=0.01
 )
 
 result = foot_metric.compute(motion)
@@ -200,8 +180,22 @@ print(f"Displacement-based skating: {report.physical_metrics['foot_skating_displ
 print(f"Velocity-based skating: {report.physical_metrics['foot_skating_velocity'].sequence_average:.4f}")
 
 # Manual comparison with separate evaluators
-height_configs = [{"name": "foot_skating", "metric": "foot_skating", "convention": "height_based_contact", "params": {"velocity_threshold": 0.02, "contact_height_threshold": 0.05}}]
-displacement_configs = [{"name": "foot_skating", "metric": "foot_skating", "convention": "displacement_based_contact", "params": {"velocity_threshold": 0.02, "displacement_threshold": 0.01}}]
+height_configs = [
+    {
+        "name": "foot_skating",
+        "metric": "foot_skating",
+        "convention": "height_based_contact",
+        "params": {"velocity_threshold": 0.02, "contact_height_threshold": 0.05},
+    }
+]
+displacement_configs = [
+    {
+        "name": "foot_skating",
+        "metric": "foot_skating",
+        "convention": "displacement_based_contact",
+        "params": {"velocity_threshold": 0.02, "displacement_threshold": 0.01},
+    }
+]
 
 height_evaluator = MetricEvaluator(height_configs)
 displacement_evaluator = MetricEvaluator(displacement_configs)
@@ -293,7 +287,7 @@ my_research_config = {
         "convention": MetricConvention.STATISTICAL_OUTLIERS,
         "outlier_method": "modified_z_score",
         "z_threshold": 3.5,
-    }
+    },
 }
 
 my_evaluator = ModernMotionEvaluator(metric_configs=my_research_config)

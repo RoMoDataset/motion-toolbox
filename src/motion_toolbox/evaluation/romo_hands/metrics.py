@@ -45,6 +45,7 @@ def ci95(values: np.ndarray | Sequence[float]) -> float:
 # Semantic metrics (TMR embedding space)
 # ---------------------------------------------------------------------------
 
+
 def _r_precision_batch(
     motion_embs: torch.Tensor,
     text_embs: torch.Tensor,
@@ -170,6 +171,7 @@ def evaluate_semantic_metrics(
 # Physical metrics (from 32-joint bimanual positions [T, 32, 3], 30 fps)
 # ---------------------------------------------------------------------------
 
+
 def extract_positions_from_393(motion_393: np.ndarray) -> np.ndarray:
     """Extract canonical 32-joint positions ``(T, 32, 3)`` from raw 393-D motion."""
     arr = np.asarray(motion_393, dtype=np.float32)
@@ -288,9 +290,7 @@ def compute_physical_metrics_single(positions: np.ndarray, fps: float = 30.0) ->
     }
 
 
-def evaluate_physical_metrics(
-    motions_393: Sequence[np.ndarray], fps: float = 30.0
-) -> dict[str, dict[str, float]]:
+def evaluate_physical_metrics(motions_393: Sequence[np.ndarray], fps: float = 30.0) -> dict[str, dict[str, float]]:
     """Aggregate physical metrics across a sequence of raw 393-D motions (mean ± 95% CI)."""
     per_clip = [compute_physical_metrics_single(extract_positions_from_393(m), fps=fps) for m in motions_393]
     keys = list(per_clip[0].keys())

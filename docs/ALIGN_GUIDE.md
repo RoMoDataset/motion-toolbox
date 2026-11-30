@@ -127,7 +127,7 @@ Detect when feet are in contact with the ground:
 contacts = converter.compute_foot_contacts(features, threshold=0.05)  # [T, 4]
 
 # Print contact statistics
-for i, foot_name in enumerate(['L_Ankle', 'R_Ankle', 'L_Foot', 'R_Foot']):
+for i, foot_name in enumerate(["L_Ankle", "R_Ankle", "L_Foot", "R_Foot"]):
     contact_frames = contacts[:, i].sum()
     print(f"{foot_name}: {contact_frames}/{len(contacts)} frames")
 ```
@@ -138,11 +138,7 @@ Detect foot skating artifacts (feet moving while in contact):
 
 ```python
 # Detect sliding (feet in contact but moving)
-sliding = converter.detect_sliding(
-    features,
-    contact_threshold=0.05,
-    slide_threshold=0.02
-)  # [T, 4]
+sliding = converter.detect_sliding(features, contact_threshold=0.05, slide_threshold=0.02)  # [T, 4]
 
 # Count sliding frames
 total_sliding = sliding.sum()
@@ -161,11 +157,7 @@ from motion_toolbox.visualization import Visualizer
 visualizer = Visualizer()
 
 # ALIGN features are automatically detected and converted
-visualizer.visualize(
-    features,
-    output_path="align_skeleton.html",
-    visualization_type="skeleton"
-)
+visualizer.visualize(features, output_path="align_skeleton.html", visualization_type="skeleton")
 ```
 
 ### SMPL Mesh Visualization
@@ -178,10 +170,7 @@ motion = converter.from_align(features, fps=20.0)
 
 # Visualize as SMPL mesh
 visualizer.visualize(
-    motion,
-    output_path="align_mesh.html",
-    visualization_type="mesh",
-    body_model_path="/path/to/smpl_models"
+    motion, output_path="align_mesh.html", visualization_type="mesh", body_model_path="/path/to/smpl_models"
 )
 ```
 
@@ -303,7 +292,7 @@ If your motion uses Y-up instead of Z-up:
 ```python
 # Convert Y-up motion to Z-up before ALIGN conversion
 # (Most motion formats use Y-up, ALIGN uses Z-up)
-motion_z_up = motion.change_up_axis('z')  # If this method exists
+motion_z_up = motion.change_up_axis("z")  # If this method exists
 features = converter.to_align(motion_z_up)
 ```
 

@@ -149,9 +149,7 @@ def denormalize_hand_393(
         if scheme == "type_aware"
         else FeatureTypeMask.all_gaussian(HAND_FULL_DIM)
     )
-    mean_t, std_t = _coerce_stats(
-        mean, std, device=motion_normed.device, dtype=motion_normed.dtype
-    )
+    mean_t, std_t = _coerce_stats(mean, std, device=motion_normed.device, dtype=motion_normed.dtype)
     types = mask.types.to(motion_normed.device)
     raw = motion_normed * (std_t + _EPS) + mean_t
 
@@ -173,8 +171,6 @@ def select_essential_hand(motion: torch.Tensor) -> torch.Tensor:
     if motion.shape[-1] == ESSENTIAL_HAND_DIM:
         return motion
     if motion.shape[-1] != HAND_FULL_DIM:
-        raise ValueError(
-            f"Expected last dim {HAND_FULL_DIM} or {ESSENTIAL_HAND_DIM}, got {motion.shape[-1]}"
-        )
+        raise ValueError(f"Expected last dim {HAND_FULL_DIM} or {ESSENTIAL_HAND_DIM}, got {motion.shape[-1]}")
     idx = torch.tensor(ESSENTIAL_HAND_INDICES, dtype=torch.long, device=motion.device)
     return torch.index_select(motion, dim=-1, index=idx)
