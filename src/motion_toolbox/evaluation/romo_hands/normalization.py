@@ -22,7 +22,6 @@ from __future__ import annotations
 
 from dataclasses import dataclass
 from enum import IntEnum
-from typing import Optional
 
 import numpy as np
 import torch
@@ -52,11 +51,11 @@ class FeatureTypeMask:
     def dim(self) -> int:
         return int(self.types.shape[0])
 
-    def to(self, device: torch.device | str) -> "FeatureTypeMask":
+    def to(self, device: torch.device | str) -> FeatureTypeMask:
         return FeatureTypeMask(types=self.types.to(device), clip_sigma=self.clip_sigma)
 
     @classmethod
-    def for_hand_393(cls, clip_sigma: float = 5.0) -> "FeatureTypeMask":
+    def for_hand_393(cls, clip_sigma: float = 5.0) -> FeatureTypeMask:
         """Canonical 393-D mask: 97 GAUSSIAN, 98 GAUSSIAN_CLIPPED, 194 CYCLIC, 4 CONSTANT."""
         types = torch.full((HAND_FULL_DIM,), int(FeatureType.GAUSSIAN), dtype=torch.int8)
         types[0:2] = int(FeatureType.GAUSSIAN_CLIPPED)
@@ -69,7 +68,7 @@ class FeatureTypeMask:
         return cls(types=types, clip_sigma=clip_sigma)
 
     @classmethod
-    def all_gaussian(cls, dim: int) -> "FeatureTypeMask":
+    def all_gaussian(cls, dim: int) -> FeatureTypeMask:
         return cls(types=torch.full((dim,), int(FeatureType.GAUSSIAN), dtype=torch.int8))
 
 
@@ -77,8 +76,8 @@ def _coerce_stats(
     mean: torch.Tensor | np.ndarray,
     std: torch.Tensor | np.ndarray,
     *,
-    device: Optional[torch.device] = None,
-    dtype: Optional[torch.dtype] = None,
+    device: torch.device | None = None,
+    dtype: torch.dtype | None = None,
 ) -> tuple[torch.Tensor, torch.Tensor]:
     mean_t = torch.from_numpy(mean) if isinstance(mean, np.ndarray) else mean
     std_t = torch.from_numpy(std) if isinstance(std, np.ndarray) else std

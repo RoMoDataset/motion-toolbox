@@ -11,7 +11,8 @@ Loads either:
 from __future__ import annotations
 
 import math
-from typing import Any, Optional, Sequence
+from collections.abc import Sequence
+from typing import Any
 
 import torch
 import torch.nn as nn
@@ -63,7 +64,7 @@ class SDPAEncoderLayer(nn.Module):
         self.dropout3 = nn.Dropout(dropout)
 
     def forward(
-        self, x: torch.Tensor, attn_mask: Optional[torch.Tensor] = None
+        self, x: torch.Tensor, attn_mask: torch.Tensor | None = None
     ) -> torch.Tensor:
         B, T, D = x.shape
         qkv = self.qkv_proj(x).view(B, T, 3, self.n_heads, self.d_head).permute(2, 0, 3, 1, 4)
@@ -101,7 +102,7 @@ class SDPATransformerEncoder(nn.Module):
     def forward(
         self,
         src: torch.Tensor,
-        src_key_padding_mask: Optional[torch.Tensor] = None,
+        src_key_padding_mask: torch.Tensor | None = None,
     ) -> torch.Tensor:
         attn_mask = ~src_key_padding_mask if src_key_padding_mask is not None else None
         x = src
@@ -155,7 +156,7 @@ class TMRBranchEncoder(nn.Module):
         self.ln = nn.LayerNorm(latent_dim)
 
     def forward(
-        self, x: torch.Tensor, mask: Optional[torch.Tensor] = None
+        self, x: torch.Tensor, mask: torch.Tensor | None = None
     ) -> tuple[torch.Tensor, torch.Tensor]:
         B = x.size(0)
         x = self.pos_enc(self.input_proj(x))
@@ -275,14 +276,14 @@ class HandTMREvaluator(nn.Module):
 
     @torch.no_grad()
     def encode_motion(
-        self, motion_201: torch.Tensor, mask: Optional[torch.Tensor] = None
+        self, motion_201: torch.Tensor, mask: torch.Tensor | None = None
     ) -> torch.Tensor:
         """Return deterministic latent embedding ``mu`` of shape ``[B, latent_dim]``."""
         mu, _ = self.motion_encoder(motion_201, mask)
         return mu
 
     @torch.no_grad()
-    def encode_text(self, texts: Sequence[str], device: Optional[torch.device] = None) -> torch.Tensor:
+    def encode_text(self, texts: Sequence[str], device: torch.device | None = None) -> torch.Tensor:
         """Encode raw strings via frozen T5 -> TMR text encoder ``mu`` ``[B, latent_dim]``."""
         if device is None:
             device = next(self.parameters()).device
@@ -303,7 +304,7 @@ class HandTMREvaluator(nn.Module):
     @classmethod
     def from_checkpoint(
         cls, checkpoint_path: str, device: str | torch.device = "cpu"
-    ) -> "HandTMREvaluator":
+    ) -> HandTMREvaluator:
         """Load either an exported ``romo_hands_tmr_eval.pt`` or a Lightning ``.ckpt``."""
         ckpt = torch.load(checkpoint_path, map_location="cpu", weights_only=False)
         cfg = ckpt.get("config") or ckpt.get("hyper_parameters") or {}
